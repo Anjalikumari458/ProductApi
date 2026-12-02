@@ -1,0 +1,38 @@
+@host = http://localhost:5000
+
+### Get all products
+GET {{host}}/api/products
+
+### Get product by id
+GET {{host}}/api/products/1
+
+### Create a product
+POST {{host}}/api/products
+Content-Type: application/json
+
+{
+  "name": "Monitor",
+  "price": 12000
+}
+
+### Update a product
+PUT {{host}}/api/products/1
+Content-Type: application/json
+
+{
+  "id": 1,
+  "name": "Gaming Laptop",
+  "price": 75000
+}
+
+### Delete a product
+DELETE {{host}}/api/products/3
+
+### Validation test (should return 400)
+POST {{host}}/api/products
+Content-Type: application/json
+
+{
+  "name": "",
+  "price": -5
+}
